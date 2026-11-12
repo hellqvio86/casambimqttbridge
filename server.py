@@ -273,7 +273,7 @@ def mqtt_worker(casambi_reader_queue, mqtt_request_queue, logger_queue, mqtt_ser
 
 
 def on_message(client, userdata, message):
-    digit_regexp = re.compile('\d+')
+    digit_regexp = re.compile(r'\d+')
     payload = (message.payload).decode('UTF-8')
 
     (topics, mqtt_request_queue, innerlogger) = userdata
